@@ -17,6 +17,10 @@ module Spree
       super
     end
 
+    def rememberable_value
+      authenticatable_salt.presence || super
+    end
+
     before_validation :set_login
 
     scope :admin, -> { includes(:spree_roles).where("#{Role.table_name}.name" => "admin") }
