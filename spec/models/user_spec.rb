@@ -54,6 +54,43 @@ RSpec.describe Spree::User, type: :model do
     end
   end
 
+  context "rememberable" do
+    let(:user) { create(:user) }
+
+    it "remembers the user from a cookie issued for the current password" do
+      user.remember_me!
+      cookie = Spree::User.serialize_into_cookie(user)
+
+      expect(Spree::User.serialize_from_cookie(*cookie)).to eq(user)
+    end
+
+    it "rejects remember cookies issued before a password change" do
+      user.remember_me!
+      cookie = Spree::User.serialize_into_cookie(user)
+
+      user.update!(password: "new-password", password_confirmation: "new-password")
+
+      expect(Spree::User.serialize_from_cookie(*cookie)).to be_nil
+    end
+
+    it "keeps remember cookies valid when a blank password is assigned" do
+      user.remember_me!
+      cookie = Spree::User.serialize_into_cookie(user)
+
+      user.update!(password: "", password_confirmation: "")
+
+      expect(Spree::User.serialize_from_cookie(*cookie)).to eq(user)
+    end
+
+    it "remembers a user who has no password salt" do
+      user.update_columns(password_salt: nil, encrypted_password: "")
+      user.remember_me!
+      cookie = Spree::User.serialize_into_cookie(user)
+
+      expect(Spree::User.serialize_from_cookie(*cookie)).to eq(user)
+    end
+  end
+
   describe "#destroy" do
     let(:user) { create(:user) }
 
