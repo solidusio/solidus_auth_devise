@@ -2,3 +2,7 @@
 
 Devise.secret_key = '<%= SecureRandom.hex(64) %>'
 Devise.email_regexp = Spree::Config.default_email_regexp
+
+# Respond the same way to password reset and confirmation requests whether or
+# not the email address belongs to an account.
+Devise.paranoid = true
