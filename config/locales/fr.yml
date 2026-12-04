@@ -30,6 +30,7 @@ fr:
       spree_user:
         cannot_be_blank: Votre mot de passe ne peut pas être vide.
         send_instructions: Vous recevrez dans quelques minutes un courriel avec les instructions sur la façon de réinitialiser votre mot de passe.
+        send_paranoid_instructions: Vous recevrez dans quelques minutes un courriel avec les instructions sur la façon de réinitialiser votre mot de passe.
         updated: Votre mot de passe a été changé avec succès. Vous êtes maintenant connecté(e).
     user_registrations:
       destroyed: Au revoir! Votre compte a été annulé. Nous espérons vous revoir bientôt.

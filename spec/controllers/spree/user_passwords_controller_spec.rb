@@ -70,6 +70,16 @@ RSpec.describe Spree::UserPasswordsController, type: :controller do
 
           expect(response).to have_http_status(302)
         end
+
+        it "shows the same notice as when the email is found" do
+          post :create, params: {spree_user: {email: "unknown@example.com"}}
+
+          expect(flash[:notice]).to eq(
+            "If an account with that email address exists, you will receive " \
+            "an email with instructions about how to reset your password in " \
+            "a few minutes."
+          )
+        end
       end
     end
 
