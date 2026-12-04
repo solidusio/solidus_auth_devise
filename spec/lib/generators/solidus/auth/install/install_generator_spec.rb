@@ -16,6 +16,12 @@ RSpec.describe Solidus::Auth::Generators::InstallGenerator do
     generator.invoke_all
   end
 
+  it "enables Devise paranoid mode in the generated initializer" do
+    run_generator("--skip-migrations")
+
+    expect(File.read(File.join(destination, "config/initializers/devise.rb"))).to include("Devise.paranoid = true")
+  end
+
   context "with admin credentials and migrations enabled" do
     it "creates the admin user after migrating" do
       run_generator("--auto-run-migrations", "--admin-email=owner@store.test", "--admin-password=s3cret-pass")
