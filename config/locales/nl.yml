@@ -30,6 +30,7 @@ nl:
       spree_user:
         cannot_be_blank: Je wachtwoord kan niet leeg zijn.
         send_instructions: Binnen enkele minuten ontvang je een e-mail met instructies om je wachtwoord te resetten.
+        send_paranoid_instructions: Binnen enkele minuten ontvang je een e-mail met instructies om je wachtwoord te resetten.
         updated: Je wachtwoord is succesvol gewijzigd. Je bent nu ingelogd.
     user_registrations:
       destroyed: Tot ziens! Je account is succesvol opgezegd. We hopen je snel terug te zien.

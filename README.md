@@ -60,6 +60,22 @@ Devise.setup do |config|
 end
 ```
 
+#### Paranoid mode
+
+The install generator enables Devise's paranoid mode in
+`config/initializers/devise.rb`. With it on, asking for password reset or
+confirmation instructions gets the same response whether or not the email
+address belongs to an account, so those forms cannot be used to find out which
+addresses are registered. It does not change the sign up form, which still
+reports that an email address has already been taken.
+
+Stores installed before this was added to the generator can turn it on by
+adding the same line to their Devise initializer:
+
+```ruby
+Devise.paranoid = true
+```
+
 ### Using in an existing application
 
 If you are installing Solidus inside of a host application in which you want your own permission setup, you can do this using the `register_ability` method.

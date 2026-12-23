@@ -54,6 +54,7 @@ it:
       spree_user:
         cannot_be_blank: La tua password non può essere vuota.
         send_instructions: Riceverai un'email con le istruzioni per resettare la tua password entro qualche minuto.
+        send_paranoid_instructions: Se la tua e-mail esiste nel nostro database, riceverai un messaggio email contenente un link per il ripristino della password
         updated: La tua password è stata cambiata con successo. Ora sei collegato.
     user_registrations:
       destroyed: Addio! Il tuo account è stato correttamente cancellato. Speriamo di rivederti presto.

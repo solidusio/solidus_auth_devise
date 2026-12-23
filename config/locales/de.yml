@@ -32,6 +32,7 @@ de:
       spree_user:
         cannot_be_blank: Ihr Passwort darf nicht leer sein.
         send_instructions: In ein paar Minuten erhalten Sie eine E-Mail mit Anweisungen um Ihr Passwort zurücksetzen.
+        send_paranoid_instructions: In ein paar Minuten erhalten Sie eine E-Mail mit Anweisungen um Ihr Passwort zurücksetzen.
         updated: Ihr Passwort wurde erfolgreich geändert.
     user_registrations:
       destroyed: Ihr Konto wurde erfolgreich gelöscht. Auf Wiedersehen!

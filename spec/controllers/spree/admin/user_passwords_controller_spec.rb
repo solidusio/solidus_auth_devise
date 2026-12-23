@@ -19,11 +19,20 @@ RSpec.describe Spree::Admin::UserPasswordsController, type: :controller do
     end
 
     context "when the user email is not found" do
-      it "re-renders the form" do
-        post :create, params: {spree_user: {email: "unknown@example.com"}}
+      context "when Devise is not in paranoid mode" do
+        around do |example|
+          original_paranoid = Devise.paranoid
+          Devise.paranoid = false
+          example.run
+          Devise.paranoid = original_paranoid
+        end
 
-        expect(response).to have_http_status(200)
-        expect(response).to render_template :new
+        it "re-renders the form" do
+          post :create, params: {spree_user: {email: "unknown@example.com"}}
+
+          expect(response).to have_http_status(200)
+          expect(response).to render_template :new
+        end
       end
 
       context "when Devise is in paranoid mode" do
@@ -38,6 +47,16 @@ RSpec.describe Spree::Admin::UserPasswordsController, type: :controller do
           post :create, params: {spree_user: {email: "unknown@example.com"}}
 
           expect(response).to have_http_status(302)
+        end
+
+        it "shows the same notice as when the email is found" do
+          post :create, params: {spree_user: {email: "unknown@example.com"}}
+
+          expect(flash[:notice]).to eq(
+            "If an account with that email address exists, you will receive " \
+            "an email with instructions about how to reset your password in " \
+            "a few minutes."
+          )
         end
       end
     end
